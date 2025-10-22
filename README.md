@@ -153,5 +153,36 @@ kubectl get pods -n kube-system
 
 
 #######################################
+
+
+
+Then verify node registration:
+
+bash
+kubectl get nodes
+You should see all nodes listed with a Ready status.​
+
+Step 5: Verify and Test the Cluster
+Check cluster components:
+
+bash
+kubectl get pods -n kube-system
+Deploy a test workload (like NGINX):
+
+bash
+kubectl create deployment nginx --image=nginx
+kubectl expose deployment nginx --port=80 --type=NodePort
+Confirm it’s working:
+
+bash
+kubectl get services
+Step 6: Secure and Optimize
+For production clusters, implement additional steps:
+
+Enable RBAC for access control.
+
+Configure metrics-server and kubectl top for monitoring.
+
+Deploy Cluster Autoscaler and Ingress Controller for advanced workloads.​
 # Get this command from the 'kubeadm init' output instead (above)
 sudo kubeadm join x.x.x.x:6443 --token lllrj0.pystabmhlyt2svty --discovery-token-ca-cert-hash sha256:9d2fd15886eb176466640067f361ed2295de38188b057becf31d3bf5a4fb0b73
